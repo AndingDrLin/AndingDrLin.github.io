@@ -1,42 +1,241 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#103d4b"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
-<title>北海道 · 雪况与列车</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#285d96">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="北海道">
+<title>北海道 · 天气与出行</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#15374a;background:#edf3f5;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}a,button,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}a{text-decoration:none}button,select{cursor:pointer;border:0;background:none}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #fa9d52}button:active,a:active{opacity:.7}h1,h2,p{margin:0}button{padding:0}main,.head{max-width:1060px;margin:auto}.head{position:relative;padding:22px 20px 49px;isolation:isolate;overflow:hidden}.sky{background:#103d4b;color:white}.art{position:absolute;right:0;bottom:0;height:162px;width:auto;z-index:-1}.mini{font-size:11px;font-weight:600;letter-spacing:.17em;color:#a9dbdc}.head h1{font-size:28px;margin:6px 0 4px;letter-spacing:.03em}.head p{font-size:13px;color:#d6ebef}#update{position:absolute;right:18px;top:14px;display:flex;gap:5px;align-items:center;min-height:40px;padding:0 11px;background:#103d4bae;border:1px solid #ffffff52;border-radius:22px;font-size:13px}main{padding:0 14px calc(30px + env(safe-area-inset-bottom));position:relative;margin-top:-28px}nav{border-radius:17px;display:flex;padding:5px;background:white;box-shadow:0 4px 18px #1742520e}nav button,.toggle button{flex:1;padding:11px 0;border-radius:12px;font-weight:600;font-size:14px}button[aria-pressed=true]{background:#106458;color:white}.panel{border-radius:18px;background:#fff;margin-top:13px;padding:17px;box-shadow:0 2px 4px #163b4b05;min-width:0}h2{font-size:18px;letter-spacing:.02em}.bar{display:flex;justify-content:space-between;align-items:center;gap:6px}.sub,small,footer{font-size:12px;color:#526c7c}.tag{font-size:12px;font-weight:500;color:#196558;background:#e1f4ed;border-radius:6px;padding:4px 8px}.links{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.links a,.cta{display:flex;align-items:center;gap:4px;justify-content:center;background:#edf5f6;color:#145b65;border-radius:10px;min-height:42px;padding:8px 11px;font-size:13px;font-weight:600}.links a:after,.cta:after{content:"↗";font-size:12px}.links a{flex:1 0 auto}.stats{display:grid;grid-template-columns:1.25fr 1fr 1.05fr 1fr 1fr;text-align:right;align-items:center;gap:2px;padding:11px 0;border-bottom:1px solid #e8eef0}.stats>:first-child{text-align:left}.stats b{font-size:16px}.stats .snow{color:#116cb1}.stats.label{color:#516c78;font-size:12px;padding:14px 0 6px}.stats.label small{display:block;font-size:10px}.stats:last-child{border:0}.section{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:14px}.column{min-width:0}.note{background:#f3f7f9;border-radius:12px;padding:12px 13px;margin-top:12px;font-size:13px}.warn{background:#fff1dc;color:#884314}.error{color:#984113}.toggle{border-radius:12px;background:#eef3f5;display:flex;padding:3px;margin-top:12px;gap:2px}.toggle button{padding:9px 3px;font-size:13px;border-radius:9px}.toggle button[aria-pressed=true]{background:#fff;color:#126253;box-shadow:0 1px 5px #1337451a}.train{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #e6edef}.train strong{font-size:19px}.train small{display:block}.train b{font-size:14px}.train i{width:8px;height:8px;border-radius:50%;background:#ea8a46;position:relative}.train i:after{content:"";position:absolute;left:3px;top:11px;width:2px;height:18px;background:#d5e3e8}.train:last-child i:after{display:none}.out{color:#0c665e;font-size:13px;font-weight:600;padding:7px 0}select{max-width:100%;font-size:16px;color:#134c5e;background:#edf5f6;border-radius:10px;padding:10px;margin:10px 0;width:100%}iframe{width:100%;height:510px;max-height:72vh;border:1px solid #dbe6eb;display:block;border-radius:12px;background:white}#frameMsg{margin:0 0 10px}.fore{padding:12px 0 4px}.fore b{font-size:14px}.fore p{margin:4px 0;font-size:14px}.prob{display:flex;gap:6px;margin:8px 0}.prob div{background:#f1f6fa;padding:7px 0;flex:1;text-align:center;border-radius:9px}.prob small{display:block;font-size:11px}.week{display:flex;gap:3px;margin-top:8px}.week div{flex:1;text-align:center;background:#f1f6fa;padding:6px 0;font-size:11px;border-radius:6px}.week span{display:block;font-weight:600;color:#146590;margin-top:4px}.cam{display:block;width:100%;border-radius:12px;margin-top:10px}.plain{margin-top:8px;font-size:14px}.refresh{font-size:21px;line-height:1}.space{margin-top:12px}footer{text-align:center;padding:20px 3px 0;line-height:1.9}footer a{text-decoration:underline}.info{font-size:13px;color:#4d6876;margin-top:7px}summary{cursor:pointer;padding:10px 0;font-weight:600;font-size:14px}details{margin-top:6px}details p{font-size:13px}.muted{font-size:12px;color:#526c7c;margin-top:9px}.credit{margin:15px 0 0;font-size:12px;color:#536b7c}.credit a{color:#116458}#nowline{display:flex;align-items:center;gap:6px}.dot{background:#9de0c5;border-radius:9px;height:6px;width:6px}.status{min-height:18px;margin:9px 0 0}#report{margin:8px 2px 0;font-size:12px;color:#526c7c}#report:empty{display:none}
-@media(max-width:740px){.section{display:block}.panel{padding:15px}.head{padding:18px 17px 48px}.head h1{font-size:25px}.art{height:128px;right:-28px}.head p{font-size:12px}.head .mini{font-size:10px}main{max-width:540px;padding-left:11px;padding-right:11px}#update{right:14px;top:9px}.sky .head{max-width:540px}.week{gap:2px}.stats b{font-size:15px}.links{gap:6px}.links a{padding:8px}.train{gap:10px}}
-@media(max-width:365px){.head h1{font-size:22px}.art{right:-55px}.panel{padding:12px}.stats.label{font-size:11px}.stats b{font-size:14px}nav button{font-size:13px}}
-#quick{display:flex;justify-content:space-around;border-bottom:1px solid #dbe6e9;margin-bottom:-4px}#quick button{min-height:42px;font-weight:600;color:#116158;font-size:13px}#quick button:after{content:' ↓';font-size:12px}section{scroll-margin-top:10px}.bar .out{min-height:36px}.toTop{padding:8px;color:#116458}#showJR{font-size:13px;color:#126355;padding:5px 8px;background:#e7f3f1;border-radius:8px}
-</style></head>
-<body>
-<header class="sky"><div class="head">
-<svg class="art" viewBox="0 0 440 168" aria-hidden="true">
-<defs><linearGradient id="fade"><stop stop-color="#103d4b"/><stop offset=".57" stop-color="#103d4b" stop-opacity="0"/></linearGradient><g id="pine"><path d="M0 0l-6 13h3l-6 10h18l-6-10h3Z" fill="#175161"/><path d="M0 0l-5 11 5-3 5 3Z" fill="#deedf0"/></g><g id="cab"><path d="M0 0h69q5 0 11 14v6H0Z" fill="#f3faf9"/><path d="M0 4h72l4 7H0Z" fill="#123c4e"/><path d="M0 14h79" stroke="#f18e53" stroke-width="3"/><path d="M8 4v8m14-8v8m14-8v8m14-8v8m14-8v8" stroke="#d2e5e7" stroke-width="2"/></g></defs>
-<circle cx="320" cy="61" r="24" fill="#ffd89c"/><path fill="#568a97" d="M0 127L171 61l29 15 37-34 39 34 21-6 50 27 50-47 43 24v94H0Z"/><path fill="#d6e9eb" d="M181 94l56-52 39 34-21-9-6 7-12-18-20 22 5-12ZM340 102l57-52 43 24v14l-32-20 5 13-17-17-22 25 4-10Z"/><path fill="#91bec4" d="M0 135l157-54 107 34 66-31 110 12v72H0Z"/><path fill="#f0f7f7" d="M0 123q100-34 210-4t230-12v61H0Z"/><use href="#pine" x="225" y="94"/><use href="#pine" x="240" y="103"/><use href="#pine" x="410" y="87"/><use href="#pine" x="421" y="96"/><g transform="translate(226 103) rotate(-3)"><path d="M-14 22h193" stroke="#285767" stroke-width="3"/><use href="#cab"/><use href="#cab" x="73"/></g><path d="M0 145q190-36 270-12t170-12v47H0Z" fill="#bbd9dc"/><use href="#pine" x="395" y="107"/><use href="#pine" x="210" y="117"/><g fill="white"><circle cx="361" cy="52" r="2"/><circle cx="291" cy="33" r="1.6"/><circle cx="189" cy="31" r="2"/><circle cx="263" cy="57" r="1.4"/><circle cx="391" cy="33" r="2"/><circle cx="247" cy="24" r="2"/></g><rect width="440" height="168" fill="url(#fade)"/></svg>
-<div class="mini">HOKKAIDO &nbsp; / &nbsp; 北海道</div><h1>雪况与列车</h1>
-<p id="nowline"><span class="dot"></span><span id="clock">日本时间</span></p>
-<button id="update" aria-label="刷新天气和官方站牌"><span class="refresh">↻</span> 刷新</button></div></header>
-<main><nav id="nav" aria-label="目的地"></nav><div id="quick"><button data-go="jr">查列车</button><button data-go="prediction">天气预报</button><button data-go="schedule">出行时刻</button><button data-go="backup">备选交通</button></div><div id="report" role="status"></div>
-<div class="section">
-<div class="column">
-<section class="panel"><div class="bar"><h2>沿途实况</h2><a class="out" href="https://www.jma.go.jp/bosai/amedas/" target="_blank" rel="noopener">气象厅 ↗</a></div>
-<div id="obs">正在读取气象厅观测…</div><div id="alert"></div>
-<div class="links" id="radar"></div></section>
-<section id="special"></section>
-<section class="panel" id="schedule"><div class="bar"><h2>出行时刻</h2><span class="tag">计划时间</span></div><div id="plan"></div><div id="tips"></div></section>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+button,select,a{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,select{padding:0;cursor:pointer;border:0;background:none}
+button:active,a:active{opacity:.55}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.55}
+a{color:var(--blue);text-decoration:none}
+svg{width:22px;height:22px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden],#frameMsg:empty,#report:empty,#plan:empty,#special:empty,.prob:empty{display:none!important}
+.wrap{max-width:660px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(108px + env(safe-area-inset-bottom))}
+.bar,header,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{margin:0 2px 12px}
+h1{font-size:30px;letter-spacing:-.6px;line-height:1.2;font-weight:700}
+h2{font-size:21px;font-weight:650;letter-spacing:-.3px}
+h3{font-size:17px;font-weight:600}
+.tools{gap:5px;margin-right:-9px}
+#clock{font-size:13px;font-weight:500;color:var(--secondary)}
+#update{display:grid;place-items:center;width:44px;height:44px;color:var(--blue)}
+#update:disabled svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.segment{display:flex;align-items:stretch;border-radius:11px;padding:3px;background:var(--control)}
+.segment button{flex:1;min-width:0;border-radius:8px;font-size:14px;font-weight:500;min-height:34px;position:relative}
+#report,.sub,small{font-size:13px;color:var(--secondary)}
+#report{text-align:center;margin:10px 0 0}
+.group,.fore,.note{border-radius:19px;background:var(--surface);overflow:hidden}
+.group{padding:0 16px}
+.bar{margin:20px 3px 10px;min-height:32px}
+.group>.bar{margin:0;padding:14px 0 0}
+.bar a{font-size:15px;min-height:36px;display:flex;align-items:center;gap:3px}
+.bar a:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:1.6px 1.6px 0 0;transform:rotate(45deg);margin-right:2px}
+#obs>.sub{margin:1px 0 7px;font-size:12px}
+.stats{display:grid;grid-template-columns:1.34fr repeat(4,1fr);text-align:right;align-items:center;min-height:45px;border-bottom:.5px solid var(--line)}
+.stats>:first-child{text-align:left;font-weight:500}
+.stats b{font-weight:500}
+.stats .snow{color:var(--blue);font-weight:600}
+.stats.label{color:var(--secondary);font-size:13px;line-height:1.25;padding:6px 0}
+.stats.label small{display:block;font-size:11px;margin-top:2px}
+.note{padding:15px 16px;line-height:1.6;font-size:15px}
+.warn{background:var(--amber);color:var(--warning);margin:12px 0;padding:11px 13px;border-radius:12px;font-size:14px}
+.error{color:var(--warning)}
+.links{display:flex}
+.links a{flex:1;min-height:50px;display:flex;justify-content:center;align-items:center;position:relative;font-size:15px}
+.links a+a:before{position:absolute;content:'';width:1px;background:var(--line);height:17px;left:0}
+#special{margin-top:14px}
+.cam{display:block;width:100%;margin:10px 0 0;border-radius:11px;background:var(--control)}
+.fore{padding:16px;margin-bottom:12px}
+.fore .bar{margin:0 0 10px;min-height:0}
+.fore .bar small{white-space:nowrap;font-size:12px}
+.fore p{display:grid;grid-template-columns:54px 1fr;gap:6px;font-size:15px;padding:9px 0;border-top:.5px solid var(--line)}
+.fore time{color:var(--secondary)}
+.prob,.week{display:flex;text-align:center;gap:3px;margin-top:10px}
+.prob{border-top:.5px solid var(--line);padding-top:11px;flex-wrap:wrap;margin-top:0}
+.prob:before{content:attr(aria-label);flex-basis:100%;text-align:left;color:var(--secondary);font-size:13px;margin-bottom:6px}
+.prob div,.week div{flex:1;font-weight:500;color:var(--blue)}
+.prob small,.week small{display:block;margin-bottom:5px;color:var(--secondary);font-weight:400;font-size:12px}
+.week div{font-size:14px}
+#fore>.note{margin-bottom:12px}
+#dirs{margin:0 0 12px}
+#jr .group{padding:0 10px 10px}
+.picker{display:flex;align-items:center;position:relative;margin:0 5px}
+.picker svg{position:absolute;right:0;width:17px;height:17px;color:var(--blue);pointer-events:none}
+select{appearance:none;-webkit-appearance:none;width:100%;padding:12px 22px 12px 0;color:var(--blue);font-size:16px;min-height:49px}
+
+#frameMsg{margin:-4px 6px 11px}
+iframe{width:100%;height:clamp(400px,62dvh,710px);border:0;display:block;border-radius:10px;background:white;color-scheme:light}
+.list{padding:0 0 0 16px}
+.list a,.list button{display:flex;align-items:center;justify-content:space-between;min-height:52px;font-size:16px;width:100%;color:var(--text);padding-right:19px;border-bottom:.5px solid var(--line)}
+.list>:last-child{border:0}
+.list a:after,.list button:after{content:'';width:8px;height:8px;border:solid #929298;border-width:2px 2px 0 0;transform:rotate(45deg)}
+#jrLinks,#alt,#tips{margin-top:14px}
+.train{display:grid;grid-template-columns:58px 10px 1fr;gap:12px;align-items:baseline}
+.train strong{font-size:19px;font-weight:550;letter-spacing:-.4px}
+.train div{border-bottom:.5px solid var(--line);padding:15px 0}
+.train:last-child div{border:0}
+.train small{display:block;font-size:14px;margin-top:4px}
+.train b{font-weight:550;font-size:17px}
+.train i{width:9px;height:9px;border-radius:50%;border:2px solid var(--blue);align-self:stretch;margin-top:23px;position:relative}
+.train i:after{content:'';position:absolute;top:10px;bottom:-19px;left:2px;width:1px;background:var(--line)}
+.train:last-child i:after{display:none}
+#tabs{position:fixed;bottom:0;inset-inline:0;z-index:3;padding-bottom:env(safe-area-inset-bottom);border-top:.5px solid var(--line);background:var(--glass);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
+#tabs>div{display:flex;max-width:640px;margin:auto}
+#tabs button{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-height:63px;font-size:11px;font-weight:500;color:var(--secondary)}
+#tabs svg{width:25px;height:25px;stroke-width:1.7}
+#tabs button[aria-current=page]{color:var(--blue);font-weight:600}
+#tabs button[aria-current=page] svg{stroke-width:2.1}
+@media(max-width:375px){.wrap{padding-inline:12px}.group,.fore{padding-inline:12px}.segment button{font-size:13px}.stats{font-size:14px}.stats.label{font-size:12px}.train{gap:8px}.train b{font-size:16px}.train small{font-size:13px}.week small{font-size:10px}.week div{font-size:12px}.bar small{font-size:11px}#clock{font-size:12px}h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){#update:disabled svg{animation:none}}
+:root{color-scheme:dark;--bg:#346996;--text:#fff;--secondary: #ffffffe6;--line:#ffffff42;--blue:white;--warning:#fff2c9;--amber:#8250005c;--surface:#14395b87;--selected:#ffffff36;--control:#12304e55;--rim:inset 0 1px 1px #ffffff70,inset 0 -1px 1px #ffffff25,inset 1px 0 1px #ffffff36,inset -1px 0 1px #ffffff2e}
+body{isolation:isolate;background:#366e9c}
+#sky{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:linear-gradient(#30669e,#7fabc9 70%,#477da8)}
+#sky canvas{width:100%;height:100%;display:block}
+#sky:after{content:'';position:absolute;inset:0;background:linear-gradient(#103d691a,#133e6024 30%,#173d5c33 70%,#11325052)}
+#sky.night{background:#132639}
+#sky.night canvas{filter:saturate(.76) brightness(.46) hue-rotate(8deg)}
+#sky.twilight canvas{filter:brightness(.78) hue-rotate(12deg)}
+#sky.twilight:after{background:linear-gradient(#081b496b,transparent 42%,#f89a6b4f 74%,#24345750)}
+.wrap{max-width:620px;padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(106px + env(safe-area-inset-bottom))}
+header{margin:0 0 8px;position:relative;display:grid;grid-template-columns:1fr 44px;min-height:44px}
+h1{font-size:21px;font-weight:550;letter-spacing:0}
+.tools{margin:0}
+#clock{color:#ffffffe0;font-size:13px;letter-spacing:.1px;text-shadow:0 1px 5px #0c233737}
+#update,.segment,#tabs>div,.glass{background:linear-gradient(135deg,#ffffff25,#ffffff05 47%,#ffffff19),#143b625e;box-shadow:var(--rim),0 3px 15px #09294329;backdrop-filter:saturate(160%) blur(19px);-webkit-backdrop-filter:saturate(160%) blur(19px);border-radius:100px;color:#fff}
+#update{justify-self:end}
+#update svg{width:21px;height:21px}
+#hero{text-align:center;line-height:1.12;padding:8px 0 21px;text-shadow:0 2px 12px #1436546e}
+#hero h1{font-size:34px;letter-spacing:.2px;line-height:1.2;font-weight:450}
+#hero h1.long{font-size:26px}
+#hero .temp{display:inline-block;font-size:100px;line-height:1.03;font-weight:200;letter-spacing:-.047em;margin:2px 0 3px;font-variant-numeric:proportional-nums;position:relative}
+.temp sup{position:absolute;left:calc(100% + 2px);top:.08em;font-size:.51em;font-weight:280}
+#condition{font-size:19px;font-weight:500;line-height:1.4}
+#condition:empty{display:none}
+#summary{font-size:16px;font-weight:500;line-height:1.45;margin-top:2px}
+#hero:empty{padding:0}
+.segment{padding:4px;position:relative;isolation:isolate;--count:6;--idx:0}
+.segment button,.segment button[aria-pressed=true]{background:none;box-shadow:none;color:#ffffffed;border-radius:40px;min-height:36px;font-weight:500;letter-spacing:0}
+.segment button[aria-pressed=true]{color:white;font-weight:650}
+.segment:before,#tabs>div:before{content:'';position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/var(--count));transform:translateX(calc(var(--idx)*100%));border-radius:100px;z-index:-1;background:linear-gradient(165deg,#ffffff3f,#ffffff17 60%,#ffffff26);box-shadow:var(--rim),0 2px 5px #09213f1f;transition:transform .38s cubic-bezier(.22,1.18,.39,1),scale .24s}
+.segment:active:before,#tabs>div:active:before{scale:1.04 1.09}
+#nav{margin-bottom:14px}
+.group,.fore,.note{background:linear-gradient(110deg,#ffffff06,transparent),var(--surface);backdrop-filter:blur(26px) saturate(125%);-webkit-backdrop-filter:blur(26px) saturate(125%);box-shadow:inset 0 1px .7px #ffffff45,inset 0 -1px .8px #ffffff17;border-radius:20px}
+h2{font-size:20px;font-weight:550}
+.bar{margin:14px 5px 8px}
+.bar a{font-size:14px;color:#ffffffeb}
+.group>.bar{padding-top:3px}
+#weather .bar h2,#weather .bar h3,.fore>h3{font-size:14px;font-weight:550;display:flex;align-items:center;gap:6px;color:var(--secondary)}
+#weather .bar h2 svg,.fore>h3 svg{width:16px;height:16px}
+#weather .bar a{font-size:13px}
+#obs>.sub{margin:0 0 6px}
+.stats{min-height:43px}
+.stats .snow{color:#fff;font-weight:600}
+.stats .snow.fresh{color:#aeeaff}
+.links a{font-size:15px;color:#fff;min-height:46px}
+.fore{margin-bottom:12px}
+.fore p{font-size:16px}
+.prob div,.week div{color:#aff0ff}
+.warn{background:#5b3508ac;box-shadow:inset 0 0 0 1px #ffdc9963}
+#alert:empty{display:none}
+#alert .warn{margin:0 0 12px}
+#jr .group{background:#1033528c}
+#jrLinks a,.list button,.list a{color:#fff}
+.list a:after,.list button:after{border-color:#ffffff9e}
+option{background:#244262;color:white}
+.train i{box-shadow:0 0 5px #dbeeff4a}
+.train i:after{background:#ffffff70}
+#tabs{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:none;padding:8px 16px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+#tabs>div{pointer-events:auto;padding:4px;max-width:465px;position:relative;isolation:isolate;--count:4;--idx:0;background:linear-gradient(170deg,#ffffff25,#ffffff0d 60%,#ffffff1f),#1c426598;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:var(--rim),0 5px 24px #0a253b40,inset 1px 1px 4px #ffffff29}
+#tabs button{min-height:55px;gap:2px;color:#ffffffdf;font-size:11px}
+#tabs button[aria-current=page]{color:white}
+#tabs svg{height:24px;width:24px}
+#tabs button[aria-current=page] svg{fill:#ffffff23}
+#tabs>div:before{background:linear-gradient(135deg,#ffffff55,#ffffff17 60%,#ffffff35)}
+#tabs:before{position:absolute;content:'';inset:-12px 0 0;background:linear-gradient(transparent,#102d4e30);z-index:-1}
+#weekPanel:empty{display:none}
+#weekPanel{margin-top:12px}
+#weekPanel .bar{margin:0;padding:5px 0}
+.daily{display:grid;align-items:center;grid-template-columns:2.4fr 1.3fr 1.35fr 1.35fr 3fr 1.3fr;gap:6px;min-height:48px;border-top:.5px solid var(--line);font-size:17px;font-weight:500}
+.daily svg{width:26px;height:26px;justify-self:center}
+.daily .pop{font-size:13px;color:#a4ebff;font-weight:600}
+.daily .low{color:#ffffffb8;text-align:right}
+.daily .high{text-align:right}
+.track{height:5px;position:relative;overflow:hidden;border-radius:10px;background:#0c28444d}
+.track i{position:absolute;top:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#69c8ff,#8ae4de)}
+#weather>.bar{margin-top:12px}
+#weather>.bar h2{color:#fff;font-size:17px}
+@media(max-width:375px){#hero .temp{font-size:86px}#hero h1{font-size:30px}#hero h1.long{font-size:23px}.wrap{padding-inline:12px}.daily{font-size:15px;gap:4px}.daily .pop{font-size:12px}.links a{font-size:14px}#tabs{padding-inline:12px}#nav button{font-size:13px}#condition{font-size:17px}#summary{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.segment:before,#tabs>div:before{transition:none}}
+@media(prefers-reduced-transparency:reduce){:root{--surface:#285578}.segment,#tabs>div,#update{background:#234e72}}
+.segment,#tabs>div,#update{overflow:hidden}
+.segment:after,#tabs>div:after,#update:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(85px 54px at var(--light,50%) 30%,#ffffff4d,transparent);transition:opacity .4s}
+.segment:active:after,#tabs>div:active:after,#update:active:after{opacity:1;transition:none}
+#update{position:relative}
+#nav,#dirs,#tabs>div{text-shadow:0 1px 4px #17335555}
+#nav button:focus-visible,#dirs button:focus-visible,#tabs button:focus-visible{outline-offset:-3px;border-radius:40px}
+#weekPanel .bar small{font-size:12px}
+#summary,#condition{text-shadow:0 1px 5px #102f5088}
+#alert .warn{font-weight:500}
+</style>
+</head>
+<body data-page="weather">
+<div class="wrap">
+<div id="sky" aria-hidden="true"><canvas></canvas></div>
+<header><span id="clock"></span><button id="update" aria-label="刷新"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8.5 8.5 0 1 0-.7 6M20 4v6h-6"/></svg></button></header>
+<div id="hero"></div>
+<nav id="nav" class="segment" aria-label="目的地"></nav>
+<div id="report" role="status"></div>
+<main>
+<section id="weather"><div id="alert" role="status"></div>
+
+<div class="group">
+<div class="bar"><h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M4 14l4 1-1 4M20 10l-4-1 1-4"/></svg>沿途天气</h2><a href="https://www.jma.go.jp/bosai/amedas/" target="_blank" rel="noopener">日本气象厅</a></div>
+<div id="obs"></div>
+<div class="links" id="radar"></div>
 </div>
-<div class="column">
-<section class="panel" id="jr"><div class="bar"><h2>JR 北海道</h2><button id="showJR">↻ 刷站牌</button><a id="out" class="out" target="_blank" rel="noopener">全屏查车 ↗</a></div>
-<div id="dirs" class="toggle" role="group" aria-label="选择出发站"></div>
-<select id="kind" aria-label="选择车站或线路"></select><p id="frameMsg" class="sub"></p>
-<div id="frame"></div><div id="jrLinks" class="links"></div>
-<p class="muted">站牌由 JR 北海道官网直接显示，时间为日本时间。若页面空白或停留在旧时间，点「全屏查车」。停驶＝停运，延迟＝晚点。</p></section>
-<section class="panel" id="prediction"><div class="bar"><h2>当地预报</h2><a class="out" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">气象厅 ↗</a></div><div id="fore"></div></section>
-<section class="panel" id="backup"><h2>换乘与备选</h2><div id="alt"></div></section>
-</div></div>
-<footer><button class="toTop" id="home">↑ 回到顶部</button><br>日本气象厅观测与区域预报，经整理和翻译<br>天气每 10 分钟检查一次 · 查看新车况请点「刷站牌」<br>日期、班次和能见度请以官方当日发布为准</footer>
+<div id="special"></div><div class="group" id="weekPanel"></div>
+<div class="bar"><h2>天气预报</h2><a href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener">查看详情</a></div>
+<div id="fore"></div>
+</section>
+<section id="jr" hidden>
+<div class="bar"><h2>列车动态</h2><a id="out" target="_blank" rel="noopener">JR 北海道官网</a></div>
+<div id="dirs" class="segment" role="group" aria-label="出发站"></div>
+<div class="group">
+<div class="picker"><select id="kind" aria-label="选择车站或线路"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6-6 6 6M6 15l6 6 6-6"/></svg></div>
+<p id="frameMsg" class="sub"></p>
+<div id="frame"></div></div>
+<div id="jrLinks" class="group list"></div>
+</section>
+<section id="schedule" hidden>
+<div class="bar"><h2 id="scheduleTitle">我的行程</h2><a href="#jr">查询车次</a></div>
+<div id="plan" class="group"></div><div id="tips"></div>
+</section>
+<section id="backup" hidden>
+<div class="bar"><h2>备选方案</h2><a href="#schedule">查看行程</a></div>
+<div class="note" id="advice"></div><div class="group list" id="alt"></div>
+</section>
 </main>
+</div>
+<nav id="tabs" aria-label="功能">
+<div>
+<button data-tab="weather" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19.5h10.7a4.7 4.7 0 0 0 .3-9.4 6.5 6.5 0 0 0-12.3 1.8A3.9 3.9 0 0 0 7 19.5Z"/><path d="M4.1 9A4 4 0 0 1 11 5M6.5 1.5v1M1 7h1M2.5 3l.9.9"/></svg>实时天气</button>
+<button data-tab="jr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2.5" width="16" height="16" rx="4"/><path d="M4 11h16M12 3v8M8 18.5l-3 3M16 18.5l3 3M8 15h.4M15.6 15h.4"/></svg>列车动态</button>
+<button data-tab="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13H8m3.7 0h.6m3.7 0h.5m-9 4H8m3.7 0h.6"/></svg>我的行程</button>
+<button data-tab="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2.5 5 6-2.5 7 2.5 6-2.5V19l-6 2.5-7-2.5-6 2.5zM8.5 2.5V19m7-14v16.5"/></svg>备选方案</button>
+</div>
+</nav>
 <script>
 (()=>{
 'use strict';
@@ -44,71 +243,158 @@ const el=id=>document.getElementById(id),safe=s=>String(s).replace(/[&<>"']/g,c=
 const JR='https://www3.jrhokkaido.co.jp/webunkou/',JMA='https://www.jma.go.jp/bosai/',station=id=>JR+'timetable_sc.html?id='+id,route=id=>JR+'senku_sc.html?id='+id;
 const A=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+safe(url)+'">'+safe(label)+'</a>',links=arr=>arr.map(x=>A(...x)).join('');
 const bus='https://www.asahikawa-denkikidou.jp/operation-status/',rope='https://asahidake.hokkaido.jp/ja/',cam='https://webcam.wakasagroup.com/asahidake_webcam_now.jpg',chuo='https://www.chuo-bus.co.jp/support/stop/',cts='https://www.hokkaido-airports.com/ja/new-chitose/airport/fis/?initial';
-const coach=['中央巴士运行',chuo],road=['高速路况','https://www.drivetraffic.jp/'],city=['札幌地铁','https://www.city.sapporo.jp/st/'],exp=['高速旭川号','https://www.chuo-bus.co.jp/highway/index.cgi?n=8&o=2&ope=det&t=149'];
+const coach=['中央巴士运营公告',chuo],road=['高速公路路况','https://www.drivetraffic.jp/'],city=['札幌地铁','https://www.city.sapporo.jp/st/'],exp=['高速旭川号','https://www.chuo-bus.co.jp/highway/index.cgi?n=8&o=2&ope=det&t=149'];
 const profiles=[
-{label:'札幌',obs:[14163,15356,16091,14296],reg:['016010','016020'],dir:[['札幌','091','选上方各方向，点发车时间看列车详情。'],['岩见泽','103','往旭川方向的中途站，出发前也要看。']],lines:[['札幌近郊',JR+'area_spo_sc.html'],['道央',JR+'area_doo_sc.html']],times:[['出门前','先查沿线雪况','札幌、岩见泽、目的地一起看'],['返程前','复查回程站牌','有减班就提前回札幌']],tip:'若沿线停运或已预告回程大面积减班，优先留在札幌，地铁沿线更方便。',alt:[city,coach,road,['藻岩山缆车','https://mt-moiwa.jp/']]},
-{label:'小樽',obs:[14163,16091],reg:['016010','016030'],dir:[['札幌','091','选「小樽方向」，确认终点是小樽，别上只到手稻的车。'],['小樽','076','选「札幌・岩见泽方向」，往新千岁机场的快速车经停札幌。']],lines:[['普通列车',route('03')],['快速 Airport',route('02')]],times:[['08:41','札幌 → 小樽','普通列车 · 备选 08:25 / 09:10 快速'],['10:10','小樽站 → 天狗山','4 号站台 · 9 路，备选 10:40'],['18:00','小樽 → 札幌','Airport 160 · 备选 17:30 / 19:00']],tip:'从札幌出发坐右侧看海。天狗山强风停驶就先走堺町通。运河上坡回站预留 25 分钟。',alt:[['天狗山缆车','https://tenguyama.ckk.chuo-bus.co.jp/'],coach,['9 路年末年始表','https://www.chuo-bus.co.jp/feature/nenmatsu_nenshi_2026/pdf/otaru.pdf'],road]},
-{label:'美瑛',obs:[14163,15356,15241,15161,12442,12551],reg:['016010','016020','012010'],dir:[['札幌','091','选「岩见泽方向」，找 07:13 特急 Lilac 3。'],['旭川','118','去美瑛选「美瑛・富良野方向」。回札幌选「岩见泽・札幌方向」。'],['美瑛','507','选「旭川方向」，回旭川换特急。']],lines:[['札幌特急',route('01')],['道北特急',route('14')],['富良野线',route('17')]],times:[['07:13','札幌 → 旭川','Lilac 3 · 08:40 到'],['09:38','旭川 → 美瑛','富良野线 · 错过就留旭川'],['10:34','美瑛 → 白须瀑布','白金线 · 满员改 11:05'],['12:02','白金温泉 → 美瑛','备选 13:16，提前排队'],['13:59','美瑛 → 旭川','备选 15:31 / 16:28'],['18:00','旭川 → 札幌','Lilac 38 · 备选 19:00 / 20:00']],tip:'白金线停驶或连续两班满员就留在美瑛镇。若回程巴士延误，先确认还能赶上哪趟回札幌的特急。',alt:[['道北巴士','https://www.dohokubus.com/'],['白金线年始公告','https://dohokubus.blogspot.com/2026/12/2026.html'],['瀑布客流','https://biei-konzatsu.jp/'],exp,coach,road]},
-{label:'旭岳',obs:[14163,15356,15241,15161,12442,12451],reg:['016010','016020','012010'],dir:[['札幌','091','选「岩见泽方向」，找 07:13 特急 Lilac 3。'],['旭川','118','选「岩见泽・札幌方向」，找 18:00 特急 Lilac 38。']],lines:[['札幌特急',route('01')],['道北特急',route('14')]],times:[['07:13','札幌 → 旭川','Lilac 3 · 08:40 到'],['09:15','旭川站 → 旭岳','9 号站台 · 66 路，11:03 到'],['14:00','姿见站 → 山麓','13:40 排队，14:20 到巴士站'],['14:55','旭岳 → 旭川站','16:33 到 · 备选末班 16:55'],['18:00','旭川 → 札幌','Lilac 38 · 19:25 到']],tip:'上车前再查 66 路和缆车。09:15 满员、错过或缆车未确认运行，就留在旭川。16:55 末班到站后优先查 20:00 的 Kamui 42。',alt:[['66 路运行',bus],['66 路时刻','https://www.asahikawa-denkikidou.jp/asahidaek_line/'],['缆车官网',rope],exp,coach,road]},
-{label:'机场',obs:[14163,14296],reg:['016010'],dir:[['札幌','091','选「苫小牧・新千岁机场方向」，确认终点为新千岁机场。'],['新千岁机场','246','选「札幌・小樽方向」，到札幌下车。']],lines:[['快速 Airport',route('02')],['千岁线',route('03')]],times:[['06:57','札幌 → 新千岁机场','07:30 到 · 早班参考'],['11:30','札幌 → 新千岁机场','12:06 到 · 午班参考'],['16:20','新千岁机场 → 札幌','到达后就近乘车，备选 16:30 / 16:42']],tip:'出发前一晚查次日停运预告。机场线停驶时先查高速和巴士，铁路、公路都预警则考虑提前住机场附近。JR 站到国际线步行留 15–20 分钟。',alt:[['新千岁今日航班',cts],['北都机场巴士','https://www.hokto.co.jp/sapporo-chitose/'],coach,road]}];
-profiles.push({label:'旭川',obs:[14163,15356,15241,15161,12442],reg:['016010','016020','012010'],dir:[profiles[2].dir[0],['旭川','118','选「岩见泽・札幌方向」，找 18:00 特急 Lilac 38。'],['岩见泽','103','函馆线中途站，查沿线停运和延迟。']],lines:profiles[3].lines,times:[profiles[2].times[0],profiles[2].times[5]],tip:'去程和回程都经过岩见泽、泷川和深川。出发前看札幌和旭川两端，回程有减班预告就提前返札幌。',alt:[exp,coach,road,['旭川市内巴士',bus]]});
-const locs={14163:'札幌',15356:'岩见泽',15241:'泷川',15161:'深川',16091:'小樽',12442:'旭川',12451:'东川',12551:'美瑛',14296:'千岁'};
+{label:'札幌',obs:[14163,15356,16091,14296],reg:['016010','016020'],dir:[['札幌','091',''],['岩见泽','103','札幌 ↔ 旭川']],lines:[['札幌近郊',JR+'area_spo_sc.html'],['道央',JR+'area_doo_sc.html']],times:[],tip:'沿线停运或回程大幅减班，改游札幌地铁沿线。已出发遇减班，提前返札幌。',alt:[city,coach,road,['藻岩山缆车','https://mt-moiwa.jp/']]},
+{label:'小樽',obs:[14163,16091],reg:['016010','016030'],dir:[['札幌','091','小樽方向 · 请避开终点为手稻的列车'],['小樽','076','札幌、岩见泽方向 · 机场快速列车经停札幌']],lines:[['普通列车',route('03')],['快速 Airport',route('02')]],times:[['08:41','札幌 → 小樽','普通列车 · 备选 08:25 / 09:10 快速'],['10:10','小樽站 → 天狗山','4 号站台 · 9 路，备选 10:40'],['18:00','小樽 → 札幌','Airport 160 · 备选 17:30 / 19:00']],tip:'从札幌出发坐右侧看海。天狗山缆车因强风停运时，先逛堺町通。从运河步行回站留 25 分钟。',alt:[['天狗山缆车','https://tenguyama.ckk.chuo-bus.co.jp/'],coach,['9 路公交元旦时刻表','https://www.chuo-bus.co.jp/feature/nenmatsu_nenshi_2026/pdf/otaru.pdf'],road]},
+{label:'美瑛',obs:[14163,15356,15241,15161,12442,12551],reg:['016010','016020','012010'],dir:[['札幌','091','岩见泽方向 · 07:13 特急 Lilac 3'],['旭川','118','去程往美瑛、富良野，回程往岩见泽、札幌'],['美瑛','507','旭川方向 · 旭川站换乘特急']],lines:[['札幌特急',route('01')],['道北特急',route('14')],['富良野线',route('17')]],times:[['07:13','札幌 → 旭川','Lilac 3 · 08:40 到'],['09:38','旭川 → 美瑛','富良野线 · 错过就留旭川'],['10:34','美瑛 → 白须瀑布','白金线 · 满员改 11:05'],['12:02','白金温泉 → 美瑛','备选 13:16，提前排队'],['13:59','美瑛 → 旭川','备选 15:31 / 16:28'],['18:00','旭川 → 札幌','Lilac 38 · 备选 19:00 / 20:00']],tip:'白金线停运或连续两班满员，就留在美瑛镇。回程巴士晚点时，先查旭川到札幌的下一班特急。',alt:[['道北巴士官网','https://www.dohokubus.com/'],['白金线元旦公告','https://dohokubus.blogspot.com/2026/12/2026.html'],['白须瀑布客流量','https://biei-konzatsu.jp/'],exp,coach,road]},
+{label:'旭岳',obs:[14163,15356,15241,15161,12442,12451],reg:['016010','016020','012010'],dir:[['札幌','091','岩见泽方向 · 07:13 特急 Lilac 3'],['旭川','118','岩见泽、札幌方向 · 18:00 特急 Lilac 38']],lines:[['札幌特急',route('01')],['道北特急',route('14')]],times:[['07:13','札幌 → 旭川','Lilac 3 · 08:40 到'],['09:15','旭川站 → 旭岳','9 号站台 · 66 路，11:03 到'],['14:00','姿见站 → 山麓','13:40 排队，14:20 到巴士站'],['14:55','旭岳 → 旭川站','16:33 到 · 末班车 16:55'],['18:00','旭川 → 札幌','Lilac 38 · 19:25 到']],tip:'没赶上 09:15 的 66 路、车满或缆车未确认运行，就留在旭川。若坐 16:55 末班车返回，优先查 20:00 的 Kamui 42。',alt:[['66 路运营公告',bus],['66 路时刻表','https://www.asahikawa-denkikidou.jp/asahidaek_line/'],['缆车官网',rope],exp,coach,road]},
+{label:'机场',obs:[14163,14296],reg:['016010'],dir:[['札幌','091','苫小牧、新千岁机场方向 · 终点新千岁机场'],['新千岁机场','246','札幌、小樽方向 · 札幌站下车']],lines:[['快速 Airport',route('02')],['千岁线',route('03')]],times:[['06:57','札幌 → 新千岁机场','07:30 到 · 早班参考'],['11:30','札幌 → 新千岁机场','12:06 到 · 午班参考'],['16:20','新千岁机场 → 札幌','到达后就近乘车，备选 16:30 / 16:42']],tip:'出发前一晚查次日停运预告。机场线停运时，查高速路况和机场巴士。铁路、公路都有预警时，考虑提前住到机场附近。从 JR 站步行到国际航站楼留 15–20 分钟。',alt:[['新千岁机场航班动态',cts],['北都机场巴士','https://www.hokto.co.jp/sapporo-chitose/'],coach,road]}];
+profiles.push({label:'旭川',obs:[14163,15356,15241,15161,12442],reg:['016010','016020','012010'],dir:[profiles[2].dir[0],['旭川','118','岩见泽、札幌方向 · 18:00 特急 Lilac 38'],['岩见泽','103','函馆线 · 札幌 ↔ 旭川']],lines:profiles[3].lines,times:[profiles[2].times[0],profiles[2].times[5]],tip:'往返途经岩见泽、泷川和深川。回程列车有减班预告时，提前返回札幌。',alt:[exp,coach,road,['旭川市内巴士',bus]]});
+const locs={14163:'札幌',15356:'岩见泽',15241:'泷川',15161:'深川',16091:'小樽',12442:'旭川',12451:'东川山下',12551:'美瑛',14296:'千岁'};
 const regions={'016010':['石狩 · 札幌、千岁','016000'],'016020':['空知 · 岩见泽、泷川','016000'],'016030':['后志 · 小樽','016000'],'012010':['上川 · 旭川、美瑛、东川','012000']};
 const jst=(d=Date.now())=>new Date(+new Date(d)+32400000).toISOString(),iso=()=>jst().slice(0,10),md=x=>x.slice(5,10).replace('-','/'),hm=x=>x.slice(11,16),age=x=>(Date.now()-Date.parse(x))/60000;
-let selected=0,dir=0,profile=profiles[0],pending=false,report={},forecast={},lastChecked=0;
-function clock(){el('clock').textContent=md(jst())+'　'+hm(jst())+' 日本时间'}
+let page='weather',selected=0,dir=0,profile=profiles[0],pending=false,report={},forecast={},lastChecked=0;
+// Seeded cloud layers, drawn once per screen orientation.
+function paintSky(){
+ const sky=el('sky'),canvas=sky.querySelector('canvas'),ctx=canvas.getContext('2d');
+ if(!ctx)return;
+ const w=canvas.width=innerWidth>innerHeight?700:408,h=canvas.height=innerWidth>innerHeight?440:820;
+ let seed=24201;
+ const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
+ const lut=Float32Array.from({length:65536},rand),mix=(a,b,t)=>a+(b-a)*t,clamp=n=>Math.min(1,Math.max(n,0));
+ function noise(x,y){
+  const i=Math.floor(x),j=Math.floor(y),p=(i+j*256)&65535;
+  x-=i;y-=j;x=x*x*(3-2*x);y=y*y*(3-2*y);
+  return mix(mix(lut[p],lut[(p+1)&65535],x),mix(lut[(p+256)&65535],lut[(p+257)&65535],x),y)
+ }
+ function fbm(x,y){
+  let z=0,a=.51;
+  for(let k=0;k<7;k++){z+=a*noise(x,y);const u=x;x=1.66*u+1.2*y+12;y=1.66*y-1.2*u+46;a*=.5}
+  return z
+ }
+ const img=ctx.createImageData(w,h),out=img.data;
+ for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++){
+  const x=i/w,y=j/h,xx=x*w/h,side=Math.abs(x-.48)*2;
+  const t=clamp(y*1.25),glow=Math.exp(-((x-.91)**2*.9+(y-.13)**2*3)*8);
+  let r=mix(33,145,t)+glow*23,g=mix(92,183,t)+glow*20,b=mix(155,213,t)+glow*10;
+  const u=xx*5.1+27.75,v=y*7.1+64.18;
+  const base=fbm(u,v),billow=fbm(u+base*.67,v+base*.48);
+  const band=.21*Math.exp(-((y-.43+.19*x)**2)*75)+.20*Math.exp(-((y-.74-.13*x)**2)*110);
+  const f=billow+.105*side+band-.105*Math.exp(-((y-.15)**2)*45);
+  const cloud=clamp((f-.578)*4.55),shade=clamp((f-.71)*1.8+(base-.5)*.64+y*.08);
+  const veil=clamp((fbm(u*.76+5,v*2.6-x*1.3)-.54)*1.65)*.39;
+  const amount=(cloud*(1-veil)+veil)*(.56+.28*side);
+  const grain=rand()*2.1-1;
+  out[k++]=mix(r,248-120*shade,amount)+grain;out[k++]=mix(g,251-96*shade,amount)+grain;out[k++]=mix(b,253-63*shade,amount)+grain;out[k++]=255
+ }
+ ctx.putImageData(img,0,0)
+}
+function skyTime(){
+ const hour=Number(hm(jst()).slice(0,2));
+ el('sky').className=hour<6||hour>=18?'night':hour<8||hour>=16?'twilight':''
+}
+const pictogram=path=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
+const calendar=pictogram('<rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M7 13h1m3 0h1m3 0h1M7 17h1m3 0h1"/>');
+function symbol(code){
+ const kind=String(code||'')[0],sun='<circle cx="12" cy="12" r="5" fill="#ffda56" stroke="none"/><path stroke="#ffda56" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>';
+ const cloud='<path fill="white" stroke="none" d="M6 16a4.5 4.5 0 0 1 .25-9A6.4 6.4 0 0 1 18.5 8a4 4 0 0 1 0 8Z"/>';
+ if(kind==='1')return pictogram(sun);
+ if(kind==='4'||['205','206','207','208'].includes(String(code)))return pictogram(cloud+'<path stroke="#cef3ff" stroke-width="2.5" d="M6 19h.01M12 19h.01M18 19h.01M9 22h.01M15 22h.01"/>');
+ if(kind==='3')return pictogram(cloud+'<path stroke="#82ddff" d="m7 18-1 3m7-3-1 3m7-3-1 3"/>');
+ return kind==='2'?pictogram('<g transform="translate(0 2)">'+cloud+'</g>'):''
+}
+function outlook(){
+ const r=selected===0?profile.reg[0]:profile.reg.at(-1),id=regions[r][1],f=forecast[id];
+ const current=f?.[0]?.timeSeries?.[0],scene=current?.areas.find(x=>x.area.code===r),today=current?.timeDefines.findIndex(t=>t.startsWith(iso()));
+ const label=el('condition');
+ if(label){
+  const text=scene?.weathers?.[today];
+  const summary=text?brief(text):'';
+  label.textContent=summary&&age(f[0].reportDatetime)<1080?'今日'+(summary.length<=13?summary:summary.split('，')[0]):''
+ }
+ const week=f?.[1]?.timeSeries?.[0],temperature=f?.[1]?.timeSeries?.[1];
+ const station=selected===0?14163:profile.obs.at(-1);
+ const series=temperature?.areas?.find(v=>v.area.code===String(station)),area=week?.areas?.find(x=>x.area.code===r)||week?.areas?.[0];
+ el('weekPanel').innerHTML='';
+ if(!series||!area||!series.tempsMin||!series.tempsMax||age(f[1].reportDatetime)>36*60)return;
+ const dates=temperature.timeDefines.map((d,i)=>({d,lo:series.tempsMin[i],hi:series.tempsMax[i],pos:week.timeDefines.indexOf(d)})).filter(x=>x.lo!==''&&x.hi!==''&&isFinite(x.lo)&&isFinite(x.hi)&&x.pos>=0);
+ if(!dates.length)return;
+ const min=Math.min(...dates.map(x=>+x.lo)),max=Math.max(...dates.map(x=>+x.hi)),pct=x=>100*(x-min)/Math.max(1,max-min);
+ el('weekPanel').innerHTML='<div class="bar"><h2>'+calendar+safe(series.area.name)+' · 一周预报</h2><small>'+stamp(f[1].reportDatetime)+' 发布</small></div>'+dates.map(({d,lo,hi,pos})=>{
+  const p=area.pops[pos];
+  return '<div class="daily"><span>'+md(d)+'</span>'+(symbol(area.weatherCodes?.[pos])||'<span></span>')+'<span class="pop">'+(p?safe(p)+'%':'')+'</span><span class="low">'+Number(lo)+'°</span><span class="track"><i style="left:'+pct(lo)+'%;right:'+(100-pct(hi))+'%"></i></span><span class="high">'+Number(hi)+'°</span></div>'
+ }).join('')
+}
+
+function clock(){skyTime();el('clock').textContent='日本时间 '+md(jst())+' '+hm(jst())}
 function frame(){
  const opt=el('kind').selectedOptions[0];el('out').href=opt.value;
  el('frameMsg').textContent=opt.dataset.tip;
+ if(page!=='jr')return;
  const frame=document.createElement('iframe');frame.title='JR 北海道中文运行信息';frame.src=opt.value;frame.referrerPolicy='no-referrer';el('frame').replaceChildren(frame)
 }
 function stationView(n){
- dir=n;const dirs=profile.dir;el('dirs').innerHTML=dirs.map(([name],i)=>'<button aria-pressed="'+(i===dir)+'">'+name+'发</button>').join('');
+ dir=n;const dirs=profile.dir;el('dirs').style.setProperty('--idx',n);el('dirs').style.setProperty('--count',dirs.length);el('dirs').innerHTML=dirs.map(([name],i)=>'<button aria-pressed="'+(i===dir)+'">'+name+'出发</button>').join('');
  [...el('dirs').children].forEach((b,i)=>b.onclick=()=>stationView(i));
  let [name,id,hint]=dirs[dir];
- const list=[[name+'站 · 今日 / 明日',station(id),hint],...profile.lines.map(([n,url])=>[n+' · 停运及晚点',url,'可切换今天和明天，展开停驶或延迟列车清单。'])];
+ const list=[[name+'站列车时刻表',station(id),hint],...profile.lines.map(([n,url])=>[n+' · 停运及晚点信息',url,''])];
  el('kind').innerHTML=list.map(([label,url,h])=>'<option value="'+safe(url)+'" data-tip="'+safe(h)+'">'+safe(label)+'</option>').join('');
- el('kind').onchange=frame;el('jrLinks').innerHTML=links([...profile.lines,['全线公告',JR+'index_sc.html']]);frame()
+ el('kind').onchange=frame;el('jrLinks').innerHTML=links([...profile.lines.map(([name,url])=>[name+'运行情况',url]),['全部线路公告',JR+'index_sc.html']]);frame()
 }
 function choose(i){
- selected=i;profile=profiles[i];[...el('nav').children].forEach((b,k)=>b.setAttribute('aria-pressed',order[k]===i));
- el('plan').innerHTML=profile.times.map(([t,n,detail])=>'<div class="train"><strong>'+t+'</strong><i></i><div><b>'+n+'</b><small>'+detail+'</small></div></div>').join('');
+ selected=i;profile=profiles[i];el('nav').style.setProperty('--idx',order.indexOf(i));
+ try{sessionStorage.setItem('hokkaido.destination',String(i))}catch{}
+ [...el('nav').children].forEach((b,k)=>b.setAttribute('aria-pressed',order[k]===i));
+ el('scheduleTitle').textContent=(i===4?'新千岁机场':profile.label)+'出行计划';
+ const hasPlan=profile.times.length>0;
+ el('plan').className=hasPlan?'group':'group list';
+ el('plan').innerHTML=hasPlan?profile.times.map(([t,n,detail])=>'<div class="train"><strong>'+t+'</strong><i></i><div><b>'+n+'</b><small>'+detail+'</small></div></div>').join(''):order.slice(1).map(k=>'<button data-destination="'+k+'">札幌 → '+(k===4?'新千岁机场':profiles[k].label)+'</button>').join('');
  el('tips').innerHTML='<p class="note">'+profile.tip+'</p>';
- el('alt').innerHTML='<div class="links">'+links(profile.alt)+'</div>';
- el('radar').innerHTML=links([['降雪地图',JMA+'snow/'],['气象警报',JMA+'warning/'],['雨雪雷达',JMA+'nowc/']]);
- el('special').innerHTML=i===3?'<div class="panel"><div class="bar"><h2>旭岳 · 姿见站</h2><span class="tag">海拔 1,600 m</span></div><p class="info">东川是山下观测站。看山上风速、能见度和运行状态，请点缆车官网。</p><a href="'+rope+'" target="_blank" rel="noopener"><img class="cam" id="camera" alt="点此打开旭岳官网查看姿见站画面"></a><p class="sub">姿见站相机 · 看画面内时间，夜间可能全黑</p><div class="links">'+links([['缆车与山上实况',rope],['66 路运行',bus]])+'</div></div>':i===4||i===1?'<div class="links">'+links(profile.alt.slice(0,2))+'</div>':'';
+ el('advice').textContent=profile.tip;
+ el('alt').innerHTML=links(profile.alt);
+ el('radar').innerHTML=links([['降雪分布',JMA+'snow/'],['气象预警',JMA+'warning/'],['降水雷达',JMA+'nowc/']]);
+ el('special').innerHTML=i===3?'<div class="group"><div class="bar"><h2>旭岳姿见站</h2><span class="sub">海拔 1,600 m</span></div><a href="'+rope+'" target="_blank" rel="noopener"><img class="cam" id="camera" alt="旭岳姿见站实景"></a><div class="links">'+links([['缆车运行情况',rope],['66 路运营公告',bus]])+'</div></div>':i===4||i===1?'<div class="group links">'+links(profile.alt.slice(0,2))+'</div>':'';
  if(el('camera'))el('camera').src=cam+'?t='+Math.floor(Date.now()/60000);
  stationView(0);weather();forecasts()
 }
+const stamp=t=>(t.slice(0,10)===iso()?'':md(t)+' ')+hm(t);
 function weather(){
  const {at,obs,snow,snowAt}=report;
- if(!obs){el('obs').innerHTML='<p class="note">'+(pending?'正在读取气象厅…':'暂未读到观测数据，请点气象厅或降雪地图。')+'</p>';el('alert').innerHTML='';return}
+ if(!obs){el('hero').textContent='';el('obs').innerHTML='<p class="note">'+(pending?'正在读取气象厅…':'暂无观测数据')+'</p>';el('alert').innerHTML='';return}
  const stale=age(at)>35||age(at)<-5, snowOld=!snowAt||age(snowAt)>100||age(snowAt)<-5;
  const val=(row,k)=>{let v=row?.[k];return v&&v[1]===0&&Number.isFinite(v[0])?v[0]:null};
+ const site=selected===0?14163:profile.obs.at(-1),temperature=val(obs[site],'temp');
+ const wind=val(obs[site],'wind'),depth=snowOld?null:val(snow?.[site],'snow');
+ const details=[depth===null?'':'积雪 '+depth+' 厘米',wind===null?'':'风速 '+wind+' 米/秒'].filter(Boolean);
+ el('hero').innerHTML=temperature===null||stale?'':'<h1 class="'+(site===12451?'long':'')+'">'+(site===12451?'东川（旭岳山下）':locs[site])+'</h1><div><span class="temp">'+String(Math.round(temperature)).replace('-','−')+'<sup>°</sup></span></div><div id="condition"></div><div id="summary">'+details.join('　')+'</div>';
+ outlook();
  let caution=[];
- el('obs').innerHTML='<div class="sub">观测 '+md(at)+' '+hm(at)+'　'+(snowAt?'雪量 '+md(snowAt)+' '+hm(snowAt):'雪量待更新')+'</div><div class="stats label"><span>观测站</span><span>气温<small>°C</small></span><span>1h 新雪<small>cm</small></span><span>积雪<small>cm</small></span><span>风速<small>m/s</small></span></div>'+profile.obs.map(id=>{
+ el('obs').innerHTML='<div class="sub">气温和风速 '+stamp(at)+'　'+(snowAt?'雪量 '+stamp(snowAt):'雪量待更新')+'</div><div class="stats label"><span>观测站</span><span>气温<small>°C</small></span><span>新雪<small>cm/h</small></span><span>积雪<small>cm</small></span><span>风速<small>m/s</small></span></div>'+profile.obs.map(id=>{
  const row=obs[id],sn=snow?.[id],wind=val(row,'wind'),fresh=val(sn,'snow1h');
- if(!snowOld&&fresh>=2)caution.push(locs[id]+'近一小时新增 '+fresh+' cm');
+ if(!snowOld&&fresh>=2)caution.push(locs[id]+' 1 小时降雪 '+fresh+' cm');
  if(!stale&&wind>=10)caution.push(locs[id]+'风速 '+wind+' m/s');
- return '<div class="stats"><b>'+locs[id]+'</b><span>'+(val(row,'temp')??'—')+'</span><b class="snow">'+(snowOld?'—':fresh??'—')+'</b><span>'+(snowOld?'—':val(sn,'snow')??'—')+'</span><span>'+(wind??'—')+'</span></div>'}).join('')+'<p class="sub">— 表示暂无有效观测。新雪为整点前一小时的累计值。</p>';
- if(stale||snowOld)caution.unshift('有数据延迟，请以气象厅最新观测为准');
- el('alert').innerHTML=caution.length?'<div class="note warn">'+caution.join('。')+'。出发前复查往返车次。</div>':''
+ return '<div class="stats"><b>'+locs[id]+'</b><span>'+(val(row,'temp')??'—')+'</span><b class="snow'+(!snowOld&&fresh>0?' fresh':'')+'">'+(snowOld?'—':fresh??'—')+'</b><span>'+(snowOld?'—':val(sn,'snow')??'—')+'</span><span>'+(wind??'—')+'</span></div>'}).join('');
+ if(stale||snowOld)caution.unshift('部分观测延迟');
+ el('alert').innerHTML=caution.length?'<div class="note warn">'+caution.join('。')+'。请留意往返列车动态。</div>':''
 }
 function brief(s){
  const dict={'晴れ':'晴','くもり':'多云','所により':'局部','時々':'间歇','一時':'短时','でふぶく':'伴风吹雪','ふぶく':'风吹雪','後':'转','朝晩':'早晚','昼前':'上午','昼過ぎ':'午后','夕方':'傍晚','夜のはじめ頃':'入夜','夜遅く':'深夜','明け方':'黎明','から':'起','まで':'前','か':'或','大雪':'大雪','を伴う':'相伴','雷':'雷电','や':'和','のち':'转','雨':'雨','夜':'夜间','朝':'早晨'};
- return s.trim().split(/\s+/).join('').replace(new RegExp(Object.keys(dict).join('|'),'g'),m=>dict[m]).replace(/局部/g,'，局部').replace(/间歇雪/g,'，时有降雪').replace('多云早晚雪','多云，早晚有雪').replace('雪上午起，时有降雪','上午起有阵雪').replace('间歇晴','，间有晴天').replace('雪上午起间歇多云','有雪，上午起间有多云').replace(/，+/g,'，')
+ return s.trim().split(/\s+/).join('').replace(new RegExp(Object.keys(dict).join('|'),'g'),m=>dict[m]).replace(/局部/g,'，局部').replace(/间歇雪/g,'，时有降雪').replace('多云早晚雪','多云，早晚有雪').replace('雪上午起，时有降雪','上午起有阵雪').replace('间歇晴','，间有晴天').replace('雪上午起间歇多云','有雪，上午起间有多云').replace(/雪间歇多云/g,'有雪，间有多云').replace(/局部雪伴风吹雪/g,'局部有风吹雪').replace(/降雪伴风吹雪/g,'降雪，伴有风吹雪').replace(/，+/g,'，')
 }
 function forecasts(){
+ outlook();
  let seen=new Set(),days=[];
- el('fore').innerHTML=profile.reg.map(r=>{
+ const areas=selected===0?profile.reg:[profile.reg.at(-1),...profile.reg.slice(0,-1)];
+ el('fore').innerHTML=areas.map(r=>{
  const [name,id]=regions[r],f=forecast[id],series=f?.[0]?.timeSeries,w=series?.[0],p=series?.[1],a=w?.areas.find(x=>x.area.code===r),rain=p?.areas.find(x=>x.area.code===r);
  if(!a)return '<p class="note">'+A(name+' · 查看预报',JMA+'forecast/#area_type=offices&area_code='+id)+'</p>';
  let t=f[0].reportDatetime;
- if(!seen.has(id)&&f[1]?.timeSeries?.[0]){
+ if(!seen.has(id)&&f[1]?.timeSeries?.[0]&&!(id===regions[areas[0]][1]&&el('weekPanel').hasChildNodes())){
  seen.add(id);const week=f[1].timeSeries[0],block=week.areas[0];
- days.push('<div class="fore"><b>'+safe(block.area.name.replace('地方',''))+' · 周预报</b><div class="week">'+week.timeDefines.map((d,i)=>'<div>'+md(d)+'<span>'+(block.pops[i]?safe(block.pops[i])+'%':'—')+'</span></div>').join('')+'</div></div>')}
- return '<div class="fore"><div class="bar"><b>'+name+'</b><small>'+md(t)+' '+hm(t)+' 发布</small></div>'+(age(t)>18*60?'<small class="error">预报已旧，请查官网</small>':'')+a.weathers.slice(0,3).map((str,i)=>'<p>'+md(w.timeDefines[i])+'　'+safe(brief(str))+'</p>').join('')+'<div class="prob">'+p.timeDefines.map((d,i)=>[d,rain?.pops?.[i]]).filter(([d,v])=>age(d)<360&&v).slice(0,4).map(([d,v])=>'<div><small>'+(d.slice(0,10)===iso()?'今天':'明天')+hm(d).slice(0,2)+'时起</small>'+safe(v)+'%</div>').join('')+'</div></div>'
- }).join('')+days.join('')+'<p class="sub">百分比为降水概率，含雨和雪。短期按 6 小时分段，周预报按天显示。区域预报不代表山顶实况。</p>'
+ days.push('<div class="fore"><h3>'+safe(block.area.name.replace('地方','').replace('後志','后志').replaceAll('・','、'))+' · 一周降水概率</h3><div class="week">'+week.timeDefines.map((d,i)=>'<div><small>'+md(d)+'</small>'+(block.pops[i]?safe(block.pops[i])+'%':'—')+'</div>').join('')+'</div></div>')}
+ return '<div class="fore"><div class="bar"><h3>'+name+'</h3><small>'+stamp(t)+' 发布</small></div>'+(age(t)>18*60?'<small class="error">预报已过期</small>':'')+a.weathers.slice(0,3).map((str,i)=>'<p><time>'+md(w.timeDefines[i])+'</time><span>'+safe(brief(str))+'</span></p>').join('')+'<div class="prob" aria-label="每 6 小时降水概率">'+p.timeDefines.map((d,i)=>[d,rain?.pops?.[i]]).filter(([d,v])=>age(d)<360&&v).slice(0,4).map(([d,v])=>'<div><small>'+(d.slice(0,10)===iso()?'今天':'明天')+hm(d).slice(0,2)+'时起</small>'+safe(v)+'%</div>').join('')+'</div></div>'
+ }).join('')+days.join('')
 }
 async function get(path,json=true){
  const c=new AbortController(),timer=setTimeout(()=>c.abort(),13000);
@@ -124,16 +410,52 @@ async function observe(){
 }
 async function refresh(manual=false){
  if(manual){frame();if(el('camera'))el('camera').src=cam+'?t='+Date.now()}
- if(pending)return;pending=true;el('report').textContent='正在检查官方天气…';el('update').disabled=true;
+ if(pending)return;pending=true;el('report').textContent='更新中…';el('update').disabled=true;
  let tasks=[observe(),...['012000','016000'].map(async id=>{let f=await get('forecast/data/forecast/'+id+'.json');if(!f[0]?.timeSeries)throw Error('forecast');forecast[id]=f;forecasts()})];
  let results=await Promise.allSettled(tasks);pending=false;lastChecked=Date.now();el('update').disabled=false;
- el('report').textContent=results.some(x=>x.status==='rejected')?'部分天气未更新，请核对观测时间或点官网。':'';weather();forecasts()
+ el('report').textContent=results.some(x=>x.status==='rejected')?'部分天气数据未更新':'';weather();forecasts()
 }
 const order=[0,1,5,2,3,4];el('nav').innerHTML=order.map(i=>'<button>'+profiles[i].label+'</button>').join('');
-[...el('nav').children].forEach((b,i)=>b.onclick=()=>choose(order[i]));el('update').onclick=()=>refresh(true);
-document.querySelectorAll('#quick button').forEach(b=>b.onclick=()=>el(b.dataset.go).scrollIntoView({block:'start'}));
-el('showJR').onclick=frame;el('home').onclick=()=>window.scrollTo(0,0);
-clock();pending=true;choose(0);pending=false;refresh();setInterval(()=>{clock();if(!document.hidden&&Date.now()-lastChecked>600000)refresh()},30000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();if(Date.now()-lastChecked>300000)refresh(true)}});
+const tabs=[...document.querySelectorAll('[data-tab]')];
+let saved=0;
+try{saved=Number(sessionStorage.getItem('hokkaido.destination'))}catch{}
+function openPage(){
+ const next=tabs.find(b=>b.dataset.tab===location.hash.slice(1))?.dataset.tab||'weather';
+ const entering=page!==next;
+ page=next;document.body.dataset.page=page;
+ el('hero').hidden=page!=='weather';
+ el('tabs').firstElementChild.style.setProperty('--idx',tabs.findIndex(b=>b.dataset.tab===page));
+ for(const b of tabs){
+  const on=b.dataset.tab===page;
+  el(b.dataset.tab).hidden=!on;
+  if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')
+ }
+ if(page==='jr'&&entering)frame();
+ if(page==='weather'&&entering&&el('camera'))el('camera').src=cam+'?t='+Math.floor(Date.now()/60000);
+ window.scrollTo(0,0)
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('hashchange',openPage);
+tabs.forEach(b=>b.onclick=()=>{if(page===b.dataset.tab)window.scrollTo(0,0);else location.hash=b.dataset.tab});
+[...el('nav').children].forEach((b,i)=>b.onclick=()=>{choose(order[i]);window.scrollTo(0,0)});
+el('plan').onclick=e=>{const b=e.target.closest('[data-destination]');if(b){choose(Number(b.dataset.destination));window.scrollTo(0,0)}};
+el('update').onclick=()=>refresh(true);
+for(const surface of document.querySelectorAll('.segment,#tabs>div,#update')){
+ surface.addEventListener('pointerdown',event=>{
+  surface.style.setProperty('--light',(event.clientX-surface.getBoundingClientRect().left)+'px')
+ },{passive:true})
+}
+let touch;
+el('hero').addEventListener('touchstart',e=>{touch=e.touches.length===1?e.touches[0]:null},{passive:true});
+el('hero').addEventListener('touchend',e=>{
+ if(!touch)return;
+ const x=e.changedTouches[0].clientX-touch.clientX,y=e.changedTouches[0].clientY-touch.clientY;
+ if(Math.abs(x)>55&&Math.abs(x)>2*Math.abs(y))choose(order[(order.indexOf(selected)+(x<0?1:-1)+order.length)%order.length]);
+ touch=null
+},{passive:true});
+requestAnimationFrame(paintSky);
+window.addEventListener('orientationchange',()=>setTimeout(paintSky,350));
+clock();pending=true;choose(order.includes(saved)?saved:0);openPage();pending=false;refresh();setInterval(()=>{clock();if(!document.hidden&&Date.now()-lastChecked>600000)refresh()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){clock();if(Date.now()-lastChecked>300000)refresh(true);else if(page==='jr')frame()}});
 })();
 </script></body></html>
